@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LUXEstore — Headless Shopify Front-end
+
+A premium, high-performance headless e-commerce storefront built with **Next.js 15**, **GraphQL**, and the **Shopify Storefront API**.
+
+## Why Headless?
+Traditional Shopify themes are great, but they can be limiting and slow. This project decouples the front-end (presentation) from the back-end (commerce engine) to gain:
+- **Instant Loads:** Using Next.js App Router and Server Components.
+- **Total Design Freedom:** Full custom UI without Liquid liquid constraints.
+- **Top-tier SEO:** Server-rendered pages with optimized metadata for every product.
+
+## Tech Stack
+- **Framework:** Next.js 15 (App Router)
+- **API:** Shopify Storefront API (GraphQL)
+- **Styling:** Tailwind CSS v4 (with custom design system)
+- **Data Fetching:** GraphQL Request with ISR (Incremental Static Regeneration)
+- **Deployment:** Vercel
+
+## Core Features
+- **Dynamic Catalog:** Fetches products in real-time from Shopify.
+- **Server-Side Search:** Instant, SEO-friendly search results.
+- **Checkout Flow:** Handled via Shopify's secure, PCI-compliant checkout.
+- **Responsive Design:** Premium mobile-first experience with custom animations.
+- **Demo Mode:** Built-in mock data fallback for development without API keys.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Requirements
+- A Shopify store (or use the built-in mock data)
+- Storefront API Access Token
 
+### 2. Setup
+Clone the repo and install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/ShreyashReshu/Shopify-Store
+cd Shopify-Store
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Environment Variables
+Create a `.env.local` file in the root:
+```env
+NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN=your_token_here
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 4. Run it
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the results.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+This project is optimized for **Vercel**. Just push to GitHub and connect your environment variables in the Vercel dashboard.
